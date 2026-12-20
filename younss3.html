@@ -90,6 +90,7 @@ async function sendMsg(){
     }
 
     // جواب نصي من ذكاء اصطناعي مجاني
+    let res=await fetch('https://gen.pollinations.ai/text/'+encodeURIComponent(q)+'?key='+(localStorage.pk||(localStorage.pk=prompt('key'))));let ans=await res.text();typing.remove();addMsg(ans,'ai');return;
     let res = await fetch('https://text.pollinations.ai/'+encodeURIComponent(q)+'?model=openai-fast');
     let ans = await res.text();
     typing.remove();
